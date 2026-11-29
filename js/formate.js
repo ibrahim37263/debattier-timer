@@ -36,21 +36,45 @@ const PLATZHALTER = null;
 
 window.FORMATE = [
   {
-    // Format unseres Debattierclubs.
-    // Rede: 5:00. Geschützt (keine Zwischenfragen): erste und letzte Minute.
-    // → Signal bei 1:00 (Zwischenfragen ab jetzt erlaubt),
-    //   Signal bei 4:00 (ab jetzt keine Zwischenfragen mehr),
-    //   2 Signale bei 5:00 (Redezeit um).
-    // Freie Redner: 2:30 ohne geschützte Zeit → nur Signal am Ende.
-    // Weitere Reden: einfach eine Zeile bei "rollen" kopieren.
-    id: "club",
+    // Format unseres Debattierclubs – alle Zeiten vom Club bestätigt.
+    // Ablauf: 12 Reden in genau dieser Reihenfolge.
+    //
+    // Fraktionsreden (5:00): geschützt sind die erste und die letzte Minute
+    //   (keine Zwischenfragen). Das gilt für alle Reden, die unten KEINE
+    //   eigene Schutzzeit haben, weil hier beim Format 1:00 eingetragen ist.
+    //   → Signal bei 1:00 (Zwischenfragen ab jetzt erlaubt),
+    //     Signal bei 4:00 (ab jetzt keine Zwischenfragen mehr),
+    //     2 Signale bei 5:00 (Redezeit um).
+    // Freie Redner (2:30) und Antworten der Gegenseite (1:00):
+    //   ohne Schutzzeit (bei der Rede auf 0 gesetzt) → nur Signal am Ende.
+    id: "club-runde",
     name: { de: "Debattierclub", en: "Debating club" },
     schutzzeitAnfang: 1 * 60,
     schutzzeitEnde: 1 * 60,
     rollen: [
-      { name: { de: "Rede", en: "Speech" }, dauer: 5 * 60 },
-      { name: { de: "Freie Redner", en: "Free speakers" }, dauer: 2 * 60 + 30,
-        schutzzeitAnfang: 0, schutzzeitEnde: 0 }
+      // Eröffnung
+      { name: { de: "Regierung", en: "Government" }, dauer: 5 * 60 },
+      { name: { de: "Opposition", en: "Opposition" }, dauer: 5 * 60 },
+      { name: { de: "Regierung 2", en: "Government 2" }, dauer: 5 * 60 },
+      { name: { de: "Opposition 2", en: "Opposition 2" }, dauer: 5 * 60 },
+
+      // Freie Redner, jeweils mit Antwort der Gegenseite
+      { name: { de: "Freier Redner 1", en: "Free speaker 1" },
+        dauer: 2 * 60 + 30, schutzzeitAnfang: 0, schutzzeitEnde: 0 },
+      { name: { de: "Antwort auf Freien Redner 1", en: "Reply to free speaker 1" },
+        dauer: 1 * 60, schutzzeitAnfang: 0, schutzzeitEnde: 0 },
+      { name: { de: "Freier Redner 2", en: "Free speaker 2" },
+        dauer: 2 * 60 + 30, schutzzeitAnfang: 0, schutzzeitEnde: 0 },
+      { name: { de: "Antwort auf Freien Redner 2", en: "Reply to free speaker 2" },
+        dauer: 1 * 60, schutzzeitAnfang: 0, schutzzeitEnde: 0 },
+      { name: { de: "Freier Redner 3", en: "Free speaker 3" },
+        dauer: 2 * 60 + 30, schutzzeitAnfang: 0, schutzzeitEnde: 0 },
+      { name: { de: "Antwort auf Freien Redner 3", en: "Reply to free speaker 3" },
+        dauer: 1 * 60, schutzzeitAnfang: 0, schutzzeitEnde: 0 },
+
+      // Schlussreden
+      { name: { de: "Opposition (Schlussrede)", en: "Opposition (closing)" }, dauer: 5 * 60 },
+      { name: { de: "Regierung (Schlussrede)", en: "Government (closing)" }, dauer: 5 * 60 }
     ]
   }
 

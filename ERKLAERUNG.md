@@ -36,13 +36,24 @@ und jede Zeile Code ist direkt lesbar.
 Alle Formate stehen in `js/formate.js`. Wer neue Zeiten eintragen will, muss nur diese
 eine Datei anfassen und nicht den eigentlichen Programmcode. Das trennt **Daten** von **Logik**.
 
-Eingetragen ist das Format unseres Clubs: 5:00 pro Rede mit je 1:00 geschützter Zeit am
-Anfang und Ende, und „Freie Redner“ mit 2:30 ohne geschützte Zeit. Fehlt bei einem neuen
+Eingetragen ist das Format unseres Clubs mit 12 Reden in fester Reihenfolge:
+Regierung, Opposition, Regierung 2, Opposition 2 (je 5:00), dann drei freie Redner
+(je 2:30), nach jedem eine Antwort der Gegenseite (1:00), zum Schluss die Schlussreden
+von Opposition und Regierung (je 5:00).
+
+Die Reihenfolge in der Liste `rollen` ist die Reihenfolge der Runde. „Nächste Rede“
+geht einfach einen Platz weiter, und die Rednerliste zeigt die Reden genau so an.
+Wer die Reihenfolge ändern will, verschiebt nur die Zeilen in der Datei.
+
+Fehlt bei einem neuen
 Format eine Zeit, schreibt man `PLATZHALTER` (= `null`). Die App erkennt das und zeigt
 „Zeit fehlt“, statt mit einer erfundenen Zeit zu laufen.
 
 Eine Rede kann die Schutzzeit des Formats überschreiben. Die App schaut zuerst bei der
-Rede nach, und wenn dort nichts steht, beim Format.
+Rede nach, und wenn dort nichts steht, beim Format. So ist beim Club-Format die
+Schutzzeit von 1:00 nur einmal beim Format eingetragen und gilt für alle 5-Minuten-Reden.
+Die freien Redner und die Antworten haben bei sich `schutzzeitAnfang: 0` und
+`schutzzeitEnde: 0` stehen – dort gibt es also keine geschützte Zeit.
 
 ### 3. Wie der Timer genau bleibt
 

@@ -5,7 +5,7 @@ Ohne Anmeldung, ohne Tracking, und nach dem ersten Besuch auch ohne Internet.
 
 **Live-Seite:** https://ibrahim37263.github.io/debattier-timer/ (noch nicht aktiv)
 
-<img src="docs/screenshot.png" alt="Screenshot: Format Debattierclub, Timer zeigt 3:30 in der offenen Zeit nach dem Signal „Schutzzeit vorbei“, darunter Weiter, Zurücksetzen und Rede wechseln" width="320">
+<img src="docs/screenshot.png" alt="Screenshot: Format Debattierclub, Rede 5 von 12 (Freier Redner 1) mit 2:30, darunter Start, Rede wechseln und als Nächstes die Antwort auf Freien Redner 1" width="320">
 
 ## Funktionen
 
@@ -41,12 +41,28 @@ Tastatur (am Laptop):
 
 Alle Formate stehen in einer einzigen Datei: [`js/formate.js`](js/formate.js).
 
-**Debattierclub** (unser Club-Format):
+**Debattierclub** (unser Club-Format, alle Zeiten vom Club bestätigt). Die App führt die Runde
+mit **Nächste ▶** der Reihe nach durch, die Rednerliste zeigt dieselbe Reihenfolge:
 
-| Rede | Redezeit | Geschützte Zeit (keine Zwischenfragen) | Signale |
+| Nr. | Rede | Redezeit | Geschützte Zeit (keine Zwischenfragen) |
 |---|---|---|---|
-| Rede | 5:00 | erste 1:00 und letzte 1:00 – Zwischenfragen von 1:00 bis 4:00 | 1 Signal bei 1:00 und bei 4:00, 2 Signale bei 5:00 |
-| Freie Redner | 2:30 | keine | 2 Signale bei 2:30 |
+| 1 | Regierung | 5:00 | erste und letzte Minute |
+| 2 | Opposition | 5:00 | erste und letzte Minute |
+| 3 | Regierung 2 | 5:00 | erste und letzte Minute |
+| 4 | Opposition 2 | 5:00 | erste und letzte Minute |
+| 5 | Freier Redner 1 | 2:30 | keine |
+| 6 | Antwort auf Freien Redner 1 (Gegenseite) | 1:00 | keine |
+| 7 | Freier Redner 2 | 2:30 | keine |
+| 8 | Antwort auf Freien Redner 2 (Gegenseite) | 1:00 | keine |
+| 9 | Freier Redner 3 | 2:30 | keine |
+| 10 | Antwort auf Freien Redner 3 (Gegenseite) | 1:00 | keine |
+| 11 | Opposition (Schlussrede) | 5:00 | erste und letzte Minute |
+| 12 | Regierung (Schlussrede) | 5:00 | erste und letzte Minute |
+
+Signale:
+- **Reden mit geschützter Zeit (5:00):** 1 Signal bei 1:00 (ab jetzt Zwischenfragen erlaubt),
+  1 Signal bei 4:00 (ab jetzt keine Zwischenfragen mehr), 2 Signale bei 5:00.
+- **Freie Redner und Antworten:** nur 2 Signale, wenn die Redezeit um ist.
 
 ### Ein Format hinzufügen oder ändern
 
@@ -78,7 +94,6 @@ und startet diese Rede nicht – so wird nie eine erfundene Zeit angezeigt.
 ## Offen
 
 - [ ] GitHub Pages aktivieren (dafür muss das Repository öffentlich sein)
-- [ ] Optional: weitere Reden des Club-Formats (z. B. feste Reihenfolge mit Rollennamen) in der Rednerliste ergänzen
 
 ## Lokal ausprobieren
 
