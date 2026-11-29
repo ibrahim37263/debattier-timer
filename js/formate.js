@@ -4,10 +4,10 @@
 
    So funktioniert's:
    - Jedes Format ist ein Eintrag in der Liste FORMATE (unten).
-   - Alle Zeiten stehen in SEKUNDEN. Beispiel: 7 Minuten = 7 * 60
+     Das erste Format in der Liste ist beim ersten Öffnen ausgewählt.
+   - Alle Zeiten stehen in SEKUNDEN. Beispiel: 5 Minuten = 5 * 60
    - PLATZHALTER bedeutet: "Wert fehlt noch". Die App zeigt dann
      "Zeit fehlt" an und lässt diese Rede nicht starten.
-     → Ersetze jedes PLATZHALTER durch die Zahl deines Clubs.
 
    Felder eines Formats:
      id               kurzer Name ohne Leerzeichen (wird gespeichert)
@@ -24,24 +24,36 @@
                       optional: überschreibt den Wert des Formats nur
                       für diese eine Rede
 
-   ---------------------------------------------------------------------
-   OFFEN – NOCH MIT DEM CLUB ABSTIMMEN (alles, wo PLATZHALTER steht):
-     [ ] BPS:  Schutzzeit Anfang, Schutzzeit Ende, Redezeit aller 8 Reden
-     [ ] OPD:  Schutzzeit Anfang, Schutzzeit Ende, Redezeit aller 9 Reden
-               (eigene Zeit für freie Redner?)
-     [ ] BPS/OPD: Rollennamen und Reihenfolge prüfen
-     [ ] Eigenes Format: nur eine Vorlage – ausfüllen oder löschen
-   Das Testformat hat absichtlich kurze Fantasiezeiten zum Ausprobieren.
-   ---------------------------------------------------------------------
-
    Signale: Die App gibt ein Signal, wenn die Schutzzeit am Anfang
    vorbei ist, wenn die Schutzzeit am Ende beginnt (1 Signal) und
    wenn die Redezeit um ist (2 Signale).
+
+   Ein neues Format hinzufügen: Die VORLAGE ganz unten kopieren,
+   die Kommentarzeichen entfernen und die Werte eintragen.
    ===================================================================== */
 
 const PLATZHALTER = null;
 
 window.FORMATE = [
+  {
+    // Format unseres Debattierclubs.
+    // Rede: 5:00. Geschützt (keine Zwischenfragen): erste und letzte Minute.
+    // → Signal bei 1:00 (Zwischenfragen ab jetzt erlaubt),
+    //   Signal bei 4:00 (ab jetzt keine Zwischenfragen mehr),
+    //   2 Signale bei 5:00 (Redezeit um).
+    // Freie Redner: 2:30 ohne geschützte Zeit → nur Signal am Ende.
+    // Weitere Reden: einfach eine Zeile bei "rollen" kopieren.
+    id: "club",
+    name: { de: "Debattierclub", en: "Debating club" },
+    schutzzeitAnfang: 1 * 60,
+    schutzzeitEnde: 1 * 60,
+    rollen: [
+      { name: { de: "Rede", en: "Speech" }, dauer: 5 * 60 },
+      { name: { de: "Freie Redner", en: "Free speakers" }, dauer: 2 * 60 + 30,
+        schutzzeitAnfang: 0, schutzzeitEnde: 0 }
+    ]
+  },
+
   {
     // Nur zum Ausprobieren der App – das sind KEINE echten Debattierzeiten.
     id: "test",
@@ -57,58 +69,20 @@ window.FORMATE = [
       { name: { de: "Test-Rede C (ohne Schutzzeit)", en: "Test speech C (no protected time)" },
         dauer: 15, schutzzeitAnfang: 0, schutzzeitEnde: 0 }
     ]
-  },
+  }
 
-  {
-    // British Parliamentary Style (BPS): 4 Teams, 8 Reden.
-    // Rollen nach dem üblichen Ablauf – bitte mit deinem Club abgleichen.
-    id: "bps",
-    name: { de: "BPS (British Parliamentary)", en: "BP (British Parliamentary)" },
-    schutzzeitAnfang: PLATZHALTER,   // OFFEN: mit Club abstimmen
-    schutzzeitEnde: PLATZHALTER,   // OFFEN: mit Club abstimmen
-    rollen: [
-      { name: { de: "Premierminister/in", en: "Prime Minister" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Oppositionsführer/in", en: "Leader of the Opposition" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Stellv. Premierminister/in", en: "Deputy Prime Minister" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Stellv. Oppositionsführer/in", en: "Deputy Leader of the Opposition" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Mitglied der Regierung", en: "Member of Government" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Mitglied der Opposition", en: "Member of Opposition" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Regierungs-Whip", en: "Government Whip" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Oppositions-Whip", en: "Opposition Whip" }, dauer: PLATZHALTER }   // OFFEN
-    ]
-  },
+  /* ---------------- VORLAGE für ein weiteres Format ----------------
+     Vor dieser Vorlage ein Komma hinter die "}" des letzten Formats setzen.
 
-  {
-    // Offene Parlamentarische Debatte (OPD): 2 Fraktionen + 3 freie Redner.
-    // Rollen nach dem üblichen Ablauf – bitte mit deinem Club abgleichen.
-    // Tipp: Wenn freie Redner eine andere Zeit haben, trag sie bei
-    // der jeweiligen Rolle ein.
-    id: "opd",
-    name: { de: "OPD (Offene Parlamentarische Debatte)", en: "OPD (Open Parliamentary Debate)" },
-    schutzzeitAnfang: PLATZHALTER,   // OFFEN: mit Club abstimmen
-    schutzzeitEnde: PLATZHALTER,   // OFFEN: mit Club abstimmen
+  , {
+    id: "mein-format",
+    name: { de: "Mein Format", en: "My format" },
+    schutzzeitAnfang: PLATZHALTER,
+    schutzzeitEnde: PLATZHALTER,
     rollen: [
-      { name: { de: "Eröffnung Regierung", en: "Government opening" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Eröffnung Opposition", en: "Opposition opening" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Ergänzung Regierung", en: "Government second speaker" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Ergänzung Opposition", en: "Opposition second speaker" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Freie/r Redner/in 1", en: "Independent speaker 1" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Freie/r Redner/in 2", en: "Independent speaker 2" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Freie/r Redner/in 3", en: "Independent speaker 3" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Schlussrede Opposition", en: "Opposition closing" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Schlussrede Regierung", en: "Government closing" }, dauer: PLATZHALTER }   // OFFEN
-    ]
-  },
-
-  {
-    // Vorlage für ein eigenes Format: kopieren, umbenennen, ausfüllen.
-    id: "eigenes",
-    name: { de: "Eigenes Format (Vorlage)", en: "Custom format (template)" },
-    schutzzeitAnfang: PLATZHALTER,   // OFFEN: mit Club abstimmen
-    schutzzeitEnde: PLATZHALTER,   // OFFEN: mit Club abstimmen
-    rollen: [
-      { name: { de: "Rede 1", en: "Speech 1" }, dauer: PLATZHALTER },   // OFFEN
-      { name: { de: "Rede 2", en: "Speech 2" }, dauer: PLATZHALTER }   // OFFEN
+      { name: { de: "Rede 1", en: "Speech 1" }, dauer: PLATZHALTER },
+      { name: { de: "Rede 2", en: "Speech 2" }, dauer: PLATZHALTER }
     ]
   }
+  ------------------------------------------------------------------ */
 ];

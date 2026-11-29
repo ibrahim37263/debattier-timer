@@ -36,8 +36,10 @@ und jede Zeile Code ist direkt lesbar.
 Alle Formate stehen in `js/formate.js`. Wer neue Zeiten eintragen will, muss nur diese
 eine Datei anfassen und nicht den eigentlichen Programmcode. Das trennt **Daten** von **Logik**.
 
-Die Zeiten sind Platzhalter (`PLATZHALTER` = `null`), weil jeder Club eigene Regeln hat.
-Die App erkennt das und zeigt „Zeit fehlt“, statt mit einer falschen Zeit zu laufen.
+Eingetragen ist das Format unseres Clubs: 5:00 pro Rede mit je 1:00 geschützter Zeit am
+Anfang und Ende, und „Freie Redner“ mit 2:30 ohne geschützte Zeit. Fehlt bei einem neuen
+Format eine Zeit, schreibt man `PLATZHALTER` (= `null`). Die App erkennt das und zeigt
+„Zeit fehlt“, statt mit einer erfundenen Zeit zu laufen.
 
 Eine Rede kann die Schutzzeit des Formats überschreiben. Die App schaut zuerst bei der
 Rede nach, und wenn dort nichts steht, beim Format.

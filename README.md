@@ -3,13 +3,13 @@
 Ein Timer für Debattierrunden, der einfach im Browser läuft – am Handy, Tablet oder Laptop.
 Ohne Anmeldung, ohne Tracking, und nach dem ersten Besuch auch ohne Internet.
 
-**Live-Seite:** https://ibrahim37263.github.io/debattier-timer/ (wird aktiviert, sobald die echten Redezeiten eingetragen sind)
+**Live-Seite:** https://ibrahim37263.github.io/debattier-timer/ (noch nicht aktiv)
 
-<img src="docs/screenshot.png" alt="Screenshot: Timer zeigt 0:13 in der offenen Zeit, darunter Start/Pause, Rede wechseln und Notizen" width="320">
+<img src="docs/screenshot.png" alt="Screenshot: Format Debattierclub, Timer zeigt 3:30 in der offenen Zeit nach dem Signal „Schutzzeit vorbei“, darunter Weiter, Zurücksetzen und Rede wechseln" width="320">
 
 ## Funktionen
 
-- **Debattierformate** zur Auswahl (z. B. BPS, OPD, eigenes Format) – alle in einer Datei: [`js/formate.js`](js/formate.js)
+- **Debattierformate** zur Auswahl (Club-Format, Testformat, eigene Formate ergänzbar) – alle in einer Datei: [`js/formate.js`](js/formate.js)
 - **Großer Countdown** mit Start, Pause und Zurücksetzen
 - **Schutzzeit** am Anfang und Ende jeder Rede, farbig in der Leiste markiert
 - **Signale**: sichtbares Aufleuchten, Ansage auf dem Bildschirm, Vibration und (abschaltbar) Ton
@@ -37,37 +37,50 @@ Tastatur (am Laptop):
 | R | Zurücksetzen |
 | ← / → | vorherige / nächste Rede |
 
-## Zeiten eintragen
+## Formate
 
-Die Zeiten in [`js/formate.js`](js/formate.js) sind absichtlich **Platzhalter** (`PLATZHALTER`),
-weil jeder Club andere Regeln hat. Solange ein Wert fehlt, zeigt die App „Zeit fehlt“ und startet diese Rede nicht.
+Alle Formate stehen in einer einzigen Datei: [`js/formate.js`](js/formate.js).
 
-Alle Zeiten stehen in **Sekunden** – also z. B. `7 * 60` für 7 Minuten:
+**Debattierclub** (unser Club-Format):
+
+| Rede | Redezeit | Geschützte Zeit (keine Zwischenfragen) | Signale |
+|---|---|---|---|
+| Rede | 5:00 | erste 1:00 und letzte 1:00 – Zwischenfragen von 1:00 bis 4:00 | 1 Signal bei 1:00 und bei 4:00, 2 Signale bei 5:00 |
+| Freie Redner | 2:30 | keine | 2 Signale bei 2:30 |
+
+Das **Testformat** hat absichtlich sehr kurze Zeiten (20 Sekunden) und ist nur zum Ausprobieren der App gedacht.
+
+### Ein Format hinzufügen oder ändern
+
+1. In [`js/formate.js`](js/formate.js) ganz unten die **VORLAGE** kopieren und die Kommentarzeichen entfernen.
+2. `id` (ohne Leerzeichen) und `name` auf Deutsch und Englisch eintragen.
+3. Die Zeiten in **Sekunden** eintragen – also z. B. `5 * 60` für 5:00 oder `2 * 60 + 30` für 2:30:
 
 ```js
-schutzzeitAnfang: 60,
-schutzzeitEnde: 60,
-rollen: [
-  { name: { de: "Premierminister/in", en: "Prime Minister" }, dauer: 7 * 60 },
-  ...
-]
+{
+  id: "mein-format",
+  name: { de: "Mein Format", en: "My format" },
+  schutzzeitAnfang: 60,   // geschützte Zeit am Anfang
+  schutzzeitEnde: 60,     // geschützte Zeit am Ende
+  rollen: [
+    { name: { de: "Rede", en: "Speech" }, dauer: 5 * 60 },
+    // eine Rede ohne geschützte Zeit:
+    { name: { de: "Freie Redner", en: "Free speakers" }, dauer: 2 * 60 + 30,
+      schutzzeitAnfang: 0, schutzzeitEnde: 0 }
+  ]
+}
 ```
 
-Das „Testformat“ ist nur zum Ausprobieren gedacht und enthält keine echten Debattierzeiten.
+Fehlt eine Zeit noch, kann man `PLATZHALTER` eintragen. Die App zeigt dann „Zeit fehlt“
+und startet diese Rede nicht – so wird nie eine erfundene Zeit angezeigt.
 
 > **Wichtig nach jeder Änderung:** In [`sw.js`](sw.js) die Zahl bei `VERSION` um 1 erhöhen.
 > Sonst zeigt die installierte App noch die alte Fassung aus dem Offline-Speicher.
 
 ## Offen
 
-Diese Punkte stimme ich noch mit meinem Club ab. In [`js/formate.js`](js/formate.js) sind sie
-mit `PLATZHALTER` und dem Kommentar `// OFFEN` markiert:
-
-- [ ] **BPS:** Schutzzeit am Anfang und Ende, Redezeit aller 8 Reden
-- [ ] **OPD:** Schutzzeit am Anfang und Ende, Redezeit aller 9 Reden (eigene Zeit für freie Redner?)
-- [ ] **BPS und OPD:** Rollennamen und Reihenfolge prüfen
-- [ ] **Eigenes Format:** Vorlage ausfüllen oder löschen
-- [ ] Danach GitHub Pages aktivieren
+- [ ] GitHub Pages aktivieren (dafür muss das Repository öffentlich sein)
+- [ ] Optional: weitere Reden des Club-Formats (z. B. feste Reihenfolge mit Rollennamen) in der Rednerliste ergänzen
 
 ## Lokal ausprobieren
 

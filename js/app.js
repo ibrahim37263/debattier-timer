@@ -488,6 +488,18 @@
   // Offline-Modus: Der Service Worker (sw.js) speichert die App-Dateien,
   // damit sie auch ohne Internet laden. Geht nur über https oder localhost.
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    // Gab es schon eine ältere Fassung, lädt die Seite nach einem Update
+    // einmal neu, damit man sofort die neuen Formate sieht –
+    // aber nie, während der Timer läuft (dann erst nach dem Zurücksetzen).
+    const hatteAlteFassung = !!navigator.serviceWorker.controller;
+    let updateWartet = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hatteAlteFassung) return;
+      if (zustand.laeuft || zustand.gespeichertMs > 0) updateWartet = true;
+      else location.reload();
+    });
+    $("reset").addEventListener("click", () => { if (updateWartet) location.reload(); });
+
     navigator.serviceWorker.register("sw.js").catch(() => { /* dann eben ohne Offline */ });
   }
 })();

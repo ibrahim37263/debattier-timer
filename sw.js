@@ -5,7 +5,7 @@
    WICHTIG: Wenn du eine Datei änderst (z. B. js/formate.js), erhöhe die
    VERSION unten um 1. Sonst sehen Besucher noch die alte Fassung. */
 
-const VERSION = 1;
+const VERSION = 2;
 const CACHE = "debattier-timer-v" + VERSION;
 
 const DATEIEN = [
@@ -23,10 +23,13 @@ const DATEIEN = [
   "icons/icon-maskable-512.png"
 ];
 
-// 1. Installieren: alle Dateien in den Cache legen
+// 1. Installieren: alle Dateien frisch vom Server holen und in den Cache legen.
+//    cache: "reload" ist wichtig: sonst nimmt der Browser evtl. eine alte
+//    Kopie aus seinem normalen Zwischenspeicher, und das Update kommt nicht an.
 self.addEventListener("install", (event) => {
+  const frisch = DATEIEN.map((url) => new Request(url, { cache: "reload" }));
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(DATEIEN)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(frisch)).then(() => self.skipWaiting())
   );
 });
 
