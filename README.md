@@ -3,7 +3,7 @@
 Ein Timer für Debattierrunden, der einfach im Browser läuft – am Handy, Tablet oder Laptop.
 Ohne Anmeldung, ohne Tracking, und nach dem ersten Besuch auch ohne Internet.
 
-**Live-Seite:** https://ibrahim37263.github.io/debattier-timer/ (noch nicht aktiv)
+**Live-Seite:** https://ibrahim37263.github.io/debattier-timer/
 
 <img src="docs/screenshot.png" alt="Screenshot: Format Debattierclub, Rede 5 von 12 (Freier Redner 1) mit 2:30, darunter Start, Rede wechseln und als Nächstes die Antwort auf Freien Redner 1" width="320">
 
@@ -91,9 +91,11 @@ und startet diese Rede nicht – so wird nie eine erfundene Zeit angezeigt.
 > **Wichtig nach jeder Änderung:** In [`sw.js`](sw.js) die Zahl bei `VERSION` um 1 erhöhen.
 > Sonst zeigt die installierte App noch die alte Fassung aus dem Offline-Speicher.
 
-## Offen
+## Grenzen
 
-- [ ] GitHub Pages aktivieren (dafür muss das Repository öffentlich sein)
+- **Vibration funktioniert auf dem iPhone nicht**, weil iOS-Safari die Vibrations-Funktion
+  (`navigator.vibrate`) nicht unterstützt. Auf dem iPhone kommen die Signale deshalb nur als
+  Aufleuchten, Text und Ton. Auf Android-Handys vibriert es.
 
 ## Lokal ausprobieren
 
