@@ -1,0 +1,311 @@
+/* ============ Farben (dunkel ist Standard) ============ */
+:root {
+  --hintergrund: #16181d;
+  --flaeche: #21242b;
+  --rand: #3a3f4a;
+  --text: #f3f3f1;
+  --text-leise: #b9bcc4;
+  --akzent: #ffb627;        /* Bernstein: Haupt-Knopf */
+  --akzent-text: #1d1400;
+  --akzent-schrift: #ffb627; /* Akzent als Schriftfarbe */
+  --schutz: #c4a8ff;        /* Schutzzeit */
+  --offen: #5fd99a;         /* offene Zeit */
+  --ueberzeit: #ff7a7a;     /* Überzeit */
+  --fokus: #ffffff;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --hintergrund: #f7f6f2;
+    --flaeche: #ffffff;
+    --rand: #c9c6bd;
+    --text: #17181b;
+    --text-leise: #4d4f55;
+    --akzent: #f0a500;
+    --akzent-text: #1d1400;
+    --akzent-schrift: #8a5300;
+    --schutz: #5b3cc4;
+    --offen: #0b7a43;
+    --ueberzeit: #c0222b;
+    --fokus: #17181b;
+    color-scheme: light;
+  }
+}
+
+/* ============ Grundlagen ============ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+main, .kopf, .fuss {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2 { margin: 0; line-height: 1.2; }
+
+/* Gut sichtbarer Fokus für Tastatur-Bedienung */
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+}
+
+/* ============ Kopf ============ */
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+.kopf h1 { font-size: 1.25rem; }
+
+/* ============ Knöpfe ============ */
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--flaeche);
+  border: 2px solid var(--rand);
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: manipulation; /* kein Doppeltipp-Zoom */
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:not(:disabled):active { transform: scale(0.97); }
+
+.klein  { min-height: 44px; padding: 0 14px; font-size: 0.95rem; }
+.mittel { min-height: 52px; padding: 0 16px; }
+.gross  { min-height: 72px; font-size: 1.35rem; font-weight: 700; }
+
+.primaer {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--akzent-text);
+}
+.primaer.laeuft {
+  background: var(--flaeche);
+  color: var(--text);
+  border-color: var(--akzent);
+}
+
+/* ============ Format-Auswahl ============ */
+.format-wahl { margin-top: 8px; }
+.format-wahl label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+  margin-bottom: 4px;
+}
+select {
+  width: 100%;
+  min-height: 52px;
+  font: inherit;
+  color: var(--text);
+  background: var(--flaeche);
+  border: 2px solid var(--rand);
+  border-radius: 14px;
+  padding: 0 12px;
+}
+.hinweis {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--akzent);
+  background: var(--flaeche);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* ============ Timer ============ */
+.timer {
+  --phase-farbe: var(--text-leise);
+  margin-top: 16px;
+  padding: 18px 16px 14px;
+  background: var(--flaeche);
+  border: 2px solid var(--phase-farbe);
+  border-radius: 22px;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+body[data-phase="schutzAnfang"] .timer,
+body[data-phase="schutzEnde"] .timer { --phase-farbe: var(--schutz); }
+body[data-phase="offen"] .timer      { --phase-farbe: var(--offen); }
+body[data-phase="ueberzeit"] .timer  { --phase-farbe: var(--ueberzeit); }
+
+.rolle-nummer { margin: 0; color: var(--text-leise); font-size: 0.9rem; }
+.timer h2 { font-size: 1.4rem; margin-top: 2px; }
+
+.phase {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 3px 12px;
+  border: 2px solid var(--phase-farbe);
+  color: var(--phase-farbe);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.zeit {
+  font-size: clamp(5rem, 27vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 8px 0 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+body[data-phase="ueberzeit"] .zeit { color: var(--ueberzeit); }
+
+/* Fortschrittsleiste mit markierten Schutzzeiten */
+.leiste {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--offen) 35%, transparent);
+  overflow: hidden;
+}
+.zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--schutz) 55%, transparent);
+}
+.zone-anfang { left: 0; }
+.zone-ende { right: 0; }
+.zeiger {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--text);
+  transition: left 0.1s linear;
+}
+
+.status {
+  min-height: 1.6em;
+  margin: 12px 0 0;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--phase-farbe);
+}
+
+/* Sichtbares Signal: einmaliges Aufleuchten */
+.timer.signal { animation: aufleuchten 1.2s ease-out; }
+@keyframes aufleuchten {
+  0%   { background: color-mix(in srgb, var(--phase-farbe) 55%, var(--flaeche)); }
+  100% { background: var(--flaeche); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer.signal { animation: none; outline: 6px solid var(--phase-farbe); }
+  .zeiger, .timer { transition: none; }
+}
+
+/* ============ Steuerung ============ */
+.steuerung {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.rollen-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.naechste {
+  margin: 10px 0 0;
+  color: var(--text-leise);
+  text-align: center;
+}
+
+/* ============ Rollenliste ============ */
+.rollen { margin-top: 28px; }
+.rollen h2 { font-size: 1.1rem; margin-bottom: 8px; }
+.rollen ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.rollen li {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid var(--rand);
+  border-radius: 16px;
+  background: var(--flaeche);
+}
+.rollen li.aktuell {
+  border-color: var(--akzent);
+  box-shadow: inset 6px 0 0 var(--akzent);
+}
+.rolle-knopf {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  text-align: left;
+  border-color: transparent;
+  background: transparent;
+}
+.rolle-knopf[aria-current] { font-weight: 700; }
+
+input[type="text"], textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--hintergrund);
+  border: 2px solid var(--rand);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.name-feld { min-height: 48px; }
+::placeholder { color: var(--text-leise); opacity: 1; }
+
+.loeschen-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ============ Notizen ============ */
+.notizen { margin-top: 24px; }
+.notizen label { display: block; font-weight: 700; margin-bottom: 6px; }
+.notizen textarea { background: var(--flaeche); resize: vertical; min-height: 7rem; }
+.leise { margin: 6px 0 0; font-size: 0.9rem; color: var(--text-leise); }
+.rollen .leise { margin: 0 0 10px; }
+
+.redner {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  color: var(--akzent-schrift);
+  font-weight: 600;
+}
+.kopf-knoepfe { display: flex; gap: 8px; }
+.dauer { color: var(--text-leise); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.tasten-hinweis {
+  margin: 24px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+/* Tastatur-Hinweis nur auf Geräten mit Maus/Tastatur */
+@media (hover: none) { .tasten-hinweis { display: none; } }
+
+.fuss {
+  padding-top: 24px;
+  padding-bottom: 32px;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}

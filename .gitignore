@@ -1,0 +1,12 @@
+# Systemdateien
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+
+# Falls später doch Werkzeuge dazukommen
+node_modules/
