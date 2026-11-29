@@ -5,7 +5,7 @@
    WICHTIG: Wenn du eine Datei änderst (z. B. js/formate.js), erhöhe die
    VERSION unten um 1. Sonst sehen Besucher noch die alte Fassung. */
 
-const VERSION = 2;
+const VERSION = 3;
 const CACHE = "debattier-timer-v" + VERSION;
 
 const DATEIEN = [

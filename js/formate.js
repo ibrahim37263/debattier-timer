@@ -52,23 +52,6 @@ window.FORMATE = [
       { name: { de: "Freie Redner", en: "Free speakers" }, dauer: 2 * 60 + 30,
         schutzzeitAnfang: 0, schutzzeitEnde: 0 }
     ]
-  },
-
-  {
-    // Nur zum Ausprobieren der App – das sind KEINE echten Debattierzeiten.
-    id: "test",
-    name: {
-      de: "Testformat (nur zum Ausprobieren)",
-      en: "Test format (for trying out only)"
-    },
-    schutzzeitAnfang: 5,
-    schutzzeitEnde: 5,
-    rollen: [
-      { name: { de: "Test-Rede A", en: "Test speech A" }, dauer: 20 },
-      { name: { de: "Test-Rede B", en: "Test speech B" }, dauer: 20 },
-      { name: { de: "Test-Rede C (ohne Schutzzeit)", en: "Test speech C (no protected time)" },
-        dauer: 15, schutzzeitAnfang: 0, schutzzeitEnde: 0 }
-    ]
   }
 
   /* ---------------- VORLAGE für ein weiteres Format ----------------

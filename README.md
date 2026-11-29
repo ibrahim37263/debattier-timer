@@ -9,7 +9,7 @@ Ohne Anmeldung, ohne Tracking, und nach dem ersten Besuch auch ohne Internet.
 
 ## Funktionen
 
-- **Debattierformate** zur Auswahl (Club-Format, Testformat, eigene Formate ergänzbar) – alle in einer Datei: [`js/formate.js`](js/formate.js)
+- **Debattierformate** zur Auswahl (unser Club-Format, weitere Formate ergänzbar) – alle in einer Datei: [`js/formate.js`](js/formate.js)
 - **Großer Countdown** mit Start, Pause und Zurücksetzen
 - **Schutzzeit** am Anfang und Ende jeder Rede, farbig in der Leiste markiert
 - **Signale**: sichtbares Aufleuchten, Ansage auf dem Bildschirm, Vibration und (abschaltbar) Ton
@@ -47,8 +47,6 @@ Alle Formate stehen in einer einzigen Datei: [`js/formate.js`](js/formate.js).
 |---|---|---|---|
 | Rede | 5:00 | erste 1:00 und letzte 1:00 – Zwischenfragen von 1:00 bis 4:00 | 1 Signal bei 1:00 und bei 4:00, 2 Signale bei 5:00 |
 | Freie Redner | 2:30 | keine | 2 Signale bei 2:30 |
-
-Das **Testformat** hat absichtlich sehr kurze Zeiten (20 Sekunden) und ist nur zum Ausprobieren der App gedacht.
 
 ### Ein Format hinzufügen oder ändern
 
